@@ -1,7 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useDatabase } from '../contexts/DatabaseContext';
 import { useState } from 'react';
-import { Search, Menu, X, User, LogOut, Upload, LayoutDashboard } from 'lucide-react';
+import { getAssetUrl } from '../lib/image';
+import { Search, Menu, X, User, LogOut, Upload, LayoutDashboard, ShoppingCart } from 'lucide-react';
 
 const Navbar = () => {
   const { user, isLoggedIn, logout } = useDatabase();
@@ -30,7 +31,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
-            <span className="text-3xl">木</span>
+            <img src={getAssetUrl('/uploads/tubiao.png')} alt="Logo" loading="eager" decoding="async" className="w-10 h-10 rounded-full object-contain bg-white/10 p-1" />
             <div>
               <span className="text-xl font-bold text-white">承印千年</span>
               <span className="block text-xs text-amber-200">木刻版画数据库</span>
@@ -41,6 +42,8 @@ const Navbar = () => {
           <div className="hidden md:flex items-center space-x-8">
             <Link to="/" className="text-amber-100 hover:text-white transition-colors">首页</Link>
             <Link to="/database" className="text-amber-100 hover:text-white transition-colors">数据库</Link>
+            <Link to="/store" className="text-amber-100 hover:text-white transition-colors">商城</Link>
+            <Link to="/experience" className="text-amber-100 hover:text-white transition-colors">产品体验</Link>
             <Link to="/about" className="text-amber-100 hover:text-white transition-colors">关于项目</Link>
             <Link to="/contact" className="text-amber-100 hover:text-white transition-colors">联系我们</Link>
           </div>
@@ -61,6 +64,12 @@ const Navbar = () => {
 
           {/* User Menu */}
           <div className="hidden md:flex items-center space-x-4">
+            <Link
+              to="/store"
+              className="text-amber-100 hover:text-white transition-colors"
+            >
+              <ShoppingCart className="w-6 h-6" />
+            </Link>
             {isLoggedIn && user ? (
               <div className="relative">
                 <button
@@ -149,6 +158,8 @@ const Navbar = () => {
             </form>
             <Link to="/" className="block py-2 text-amber-100 hover:text-white">首页</Link>
             <Link to="/database" className="block py-2 text-amber-100 hover:text-white">数据库</Link>
+            <Link to="/store" className="block py-2 text-amber-100 hover:text-white">商城</Link>
+            <Link to="/experience" className="block py-2 text-amber-100 hover:text-white">产品体验</Link>
             <Link to="/about" className="block py-2 text-amber-100 hover:text-white">关于项目</Link>
             <Link to="/contact" className="block py-2 text-amber-100 hover:text-white">联系我们</Link>
             {isLoggedIn && user ? (

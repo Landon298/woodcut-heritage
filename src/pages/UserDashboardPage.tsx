@@ -133,6 +133,8 @@ const UserDashboardPage = () => {
                     <img
                       src={work.image}
                       alt={work.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                     {work.isUserUpload && (

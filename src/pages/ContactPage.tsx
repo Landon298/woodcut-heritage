@@ -170,17 +170,6 @@ const ContactPage = () => {
           </div>
         </div>
       </section>
-
-      {/* Map Section Placeholder */}
-      <section className="bg-amber-100 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl font-bold text-amber-900 mb-4">我们的位置</h2>
-          <p className="text-amber-700 mb-8">河南省驻马店市驿城区金河街道开源办事处开源大道76号</p>
-          <div className="bg-amber-200 rounded-2xl h-64 flex items-center justify-center">
-            <p className="text-amber-600">地图展示区域</p>
-          </div>
-        </div>
-      </section>
     </div>
   );
 };

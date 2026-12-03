@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Star, Calendar, MapPin, User, MessageSquare, Share2, ArrowLeft, ThumbsUp, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useDatabase } from '../contexts/DatabaseContext';
@@ -10,6 +10,11 @@ const WorkDetailPage = () => {
   const [comment, setComment] = useState('');
   const [likedComments, setLikedComments] = useState<Set<string>>(new Set());
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  // Scroll to top when page loads
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [id]);
 
   const work = getWorkById(id || '');
 
@@ -108,7 +113,10 @@ const WorkDetailPage = () => {
                 <img
                   src={allImages[currentImageIndex]}
                   alt={`${work.title} - 图片 ${currentImageIndex + 1}`}
-                  className="w-full h-auto max-h-[600px] object-contain"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                  className="w-full h-auto max-h-[600px] object-contain bg-amber-50"
                 />
 
                 {/* Navigation Arrows */}

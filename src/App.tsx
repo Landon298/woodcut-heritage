@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import { DatabaseProvider } from './contexts/DatabaseContext';
 import HomePage from './pages/HomePage';
 import DatabasePage from './pages/DatabasePage';
@@ -9,6 +9,8 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import UserDashboardPage from './pages/UserDashboardPage';
 import UploadWorkPage from './pages/UploadWorkPage';
+import ProductExperiencePage from './pages/ProductExperiencePage';
+import StorePage from './pages/StorePage';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
@@ -29,6 +31,8 @@ function App() {
               <Route path="/register" element={<RegisterPage />} />
               <Route path="/dashboard" element={<UserDashboardPage />} />
               <Route path="/upload" element={<UploadWorkPage />} />
+              <Route path="/experience" element={<ProductExperiencePage />} />
+              <Route path="/store" element={<StorePage />} />
             </Routes>
           </main>
           <Footer />

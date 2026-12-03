@@ -6,8 +6,8 @@ import sourceIdentifierPlugin from 'vite-plugin-source-identifier'
 const isProd = process.env.BUILD_MODE === 'prod'
 
 export default defineConfig({
-  // 🔥 强制绝对路径，GitHub Pages 唯一正确配置
-  base: "/woodcut-heritage/",
+  // 使用相对路径，兼容本地开发和GitHub Pages
+  base: "./",
 
   build: {
     outDir: "dist",

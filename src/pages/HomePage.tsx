@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Star, BookOpen, Users, Award } from 'lucide-react';
 import { useDatabase } from '../contexts/DatabaseContext';
+import { getAssetUrl } from '../lib/image';
 
 const HomePage = () => {
   const { works, isLoggedIn } = useDatabase();
@@ -157,6 +158,8 @@ const HomePage = () => {
                   <img
                     src={work.image}
                     alt={work.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-4 left-4">
@@ -241,8 +244,8 @@ const HomePage = () => {
             </div>
             <div className="relative">
               <div className="bg-amber-200 rounded-2xl p-8 text-center">
-                <span className="text-8xl">🦌</span>
-                <h3 className="text-2xl font-bold text-amber-900 mt-4">小鹿工匠</h3>
+                <img src={getAssetUrl('/uploads/mumu.png')} alt="木木" loading="lazy" decoding="async" className="w-40 h-auto mx-auto mb-4 rounded-lg object-contain" />
+                <h3 className="text-2xl font-bold text-amber-900 mt-4">木木</h3>
                 <p className="text-amber-700">非遗传承大使</p>
                 <p className="text-amber-600 mt-2">以数字科技传承千年木刻艺术</p>
               </div>
